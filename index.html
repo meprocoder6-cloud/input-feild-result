@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Student Result Calculator</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+body{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    min-height:100vh;
+    background:#f4f4f4;
+}
+
+.container{
+    width:350px;
+    background:white;
+    padding:20px;
+    border-radius:10px;
+    box-shadow:0 0 10px rgba(0,0,0,0.2);
+}
+
+h2{
+    text-align:center;
+    margin-bottom:15px;
+}
+
+input{
+    width:100%;
+    padding:10px;
+    margin:8px 0;
+    border:1px solid #ccc;
+    border-radius:5px;
+}
+
+button{
+    width:100%;
+    padding:10px;
+    border:none;
+    background:#007bff;
+    color:white;
+    border-radius:5px;
+    cursor:pointer;
+    margin-top:10px;
+}
+
+button:hover{
+    background:#0056b3;
+}
+
+#result{
+    margin-top:15px;
+    padding:10px;
+    border-radius:5px;
+    background:#f8f8f8;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Student Result Calculator</h2>
+
+    <input type="number" id="english" placeholder="English Marks">
+    <input type="number" id="math" placeholder="Math Marks">
+    <input type="number" id="science" placeholder="Science Marks">
+
+    <button onclick="calculateResult()">Calculate Result</button>
+
+    <div id="result"></div>
+</div>
+
+<script>
+
+function calculateResult(){
+
+    let english = document.getElementById("english").value;
+    let math = document.getElementById("math").value;
+    let science = document.getElementById("science").value;
+
+    if(english === "" || math === "" || science === ""){
+        alert("Please enter all marks");
+        return;
+    }
+
+    english = Number(english);
+    math = Number(math);
+    science = Number(science);
+
+    if(
+        english < 0 || english > 100 ||
+        math < 0 || math > 100 ||
+        science < 0 || science > 100
+    ){
+        alert("Marks must be between 0 and 100");
+        return;
+    }
+
+    let total = english + math + science;
+    let percentage = (total / 300) * 100;
+
+    let grade = "";
+
+    if(percentage >= 80){
+        grade = "A+";
+    }
+    else if(percentage >= 70){
+        grade = "A";
+    }
+    else if(percentage >= 60){
+        grade = "B";
+    }
+    else if(percentage >= 50){
+        grade = "C";
+    }
+    else if(percentage >= 40){
+        grade = "D";
+    }
+    else{
+        grade = "Fail";
+    }
+
+    let message = percentage >= 40
+        ? "Congratulations! You Passed 🎉"
+        : "Better Luck Next Time 😔";
+
+    document.getElementById("result").innerHTML = `
+        <h3>Result</h3>
+        <p><strong>Total:</strong> ${total}</p>
+        <p><strong>Percentage:</strong> ${percentage.toFixed(2)}%</p>
+        <p><strong>Grade:</strong> ${grade}</p>
+        <p><strong>${message}</strong></p>
+    `;
+}
+
+</script>
+
+</body>
+</html>
